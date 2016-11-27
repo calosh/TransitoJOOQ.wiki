@@ -1,11 +1,10 @@
+# ORM'S
 ## JOOQ
 
 ### Configuración 
 
 1.  Crear un proyecto Maven
-
 2.  Agregar Dependencias para Open Source Edition
-
 ```Maven
 <dependency>
   <groupId>org.jooq</groupId>
@@ -25,7 +24,6 @@
 ```
 
 3.  Integrar la generación de código con Maven
-
 ```Maven
 <plugin>
 
@@ -84,10 +82,10 @@
     </configuration>
 </plugin>
 ```
-
 4.  Build with dependencies
-5.  Crear una conexión
+![Generated Sources](https://lh3.googleusercontent.com/P5LKeVsL4gFd09hBWUtMhZRwH2rooyrj5jY8OpvZ0d4SOoaq55ALFhh--U--PMXXKL99qhlK9eLfrAb_wzhyFophUlQkvjBMYXVfTPnb7rspLDgztU_N6gWj41EleC4NRhz6Y3TnL-JYaJGR5zeBwtFWYbkfRFBg45VCPlWu-ey0XNPQR8sKskjPrdDg47yQ2__TxqxxGKEpWgeEQuylUjnbrTj6-2tGbmKeUUYvwYV_kNfoL-ERoaCZvxxNUbiOUWLyqjJW7YNouN28q4RC5AAmO6Ne57sqgL-zlztpEZk8r42TJRT1fRuxCPODKev2xu7pU218PLdd5mRcTzonfyHnWUGpsH1HCQ5vl84rrTK4l0_qE4ZLC9UWGYf_uhwK3POMszqWe2ghhbHVVaJK88M0_MOLFhoZvoS-d5Kcwxi5AHs2_mVi64YQ1QVTKQLZfhFPxc5XM_XivbKo-FKTPLA6XQqGGF6w1JXIaLwEuumIx6fPS43BXh6Erq2RAIE5Bb1weLArnzQcc7DgFyAtC7eJt7kK5fbj9ykzFtuFPt0OZ0x-lIocC79O4yiyI6_gGhipcUVnqQbt2e3pec3qa2FlwICYqou9Oiof8a8npATwglIm=w400-h396-no)
 
+5.  Crear una conexión
 ```Java
 public static void main(String[] args) {
         String userName = "postgres";
@@ -97,14 +95,27 @@ public static void main(String[] args) {
         // Connection is the only JDBC resource that we need
         // PreparedStatement and ResultSet are handled by jOOQ, internally
         try (Connection conn = DriverManager.getConnection(url, userName, password)) {
-
+            DSLContext create = DSL.using(conn, SQLDialect.POSTGRES);
         }
         
-    
         // For the sake of this tutorial, let's keep exception handling simple
         catch (Exception e) {
             e.printStackTrace();
         }
         
+}
+```
+
+6. CRUD
+6.1 SELECT
+```Java
+Result<Record> result = create.select().from(VEHICULOS).fetch();
+
+for (Record r : result) {
+    Integer id = r.getValue(VEHICULOS.IDCLASEV);
+    String placa = r.getValue(VEHICULOS.PLACA);
+    String marca = r.getValue(VEHICULOS.MARCA);
+
+    System.out.println("ID: " + id + " Placa: " + placa + " Marca: " + marca);
 }
 ```
